@@ -22,6 +22,9 @@ func TestDataFrame(t *testing.T) {
 
 func TestExecutionContext(t *testing.T) {
 	ctx := NewExecutionContext("test.csv")
-	df := ctx.Csv().Project([]LogicalExpr{NewColumnExpr("id"), NewColumnExpr("name")})
+	df := ctx.Csv().
+		Project([]LogicalExpr{NewColumnExpr("id"), NewColumnExpr("name")}).
+		Filter(NewBinaryBooleanExpr("dept_eq_eng", Eq, NewColumnExpr("department"), "=", NewLiteralStringExpr("Engineering")))
+
 	fmt.Println("ExecutionContext DataFrame Logical Plan:", FormatLogicalPlan(df.LogicalPlan(), ""))
 }
